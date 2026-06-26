@@ -1,0 +1,17 @@
+.card {
+  height: 100%;
+}
+
+.card-img-top {
+  height: 250px;
+  width: 100%;
+  object-fit: cover;
+}
+
+.card-body {
+  min-height: 180px;
+}
+
+.card-footer {
+  background: white;
+}

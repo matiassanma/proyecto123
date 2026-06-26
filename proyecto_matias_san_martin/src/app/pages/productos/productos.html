@@ -1,0 +1,68 @@
+<div class="container py-5">
+
+  <h1 class="text-center mb-5">
+    Tienda Oficial Club Cipolletti
+  </h1>
+
+  @if (productos.length > 0) {
+
+    <div class="row">
+
+      @for (p of productos; track p.id) {
+
+        <div class="col-md-4 mb-4">
+
+          <div class="card shadow h-100">
+
+            <img
+              [src]="p.imagen"
+              [alt]="p.nombre"
+              class="card-img-top">
+
+            <div class="card-body">
+
+              <h5>{{ p.nombre }}</h5>
+
+              <p>{{ p.descripcion }}</p>
+
+              <h4>${{ p.precio }}</h4>
+
+            </div>
+
+            <div class="card-footer">
+
+              @if (p.id === 5 && !p.disponible) {
+
+                <p class="text-danger text-center fw-bold m-0">
+                  No hay productos disponibles
+                </p>
+
+              } @else {
+
+                <button
+                  class="btn btn-dark w-100"
+                  (click)="onAgregar(p)">
+                  Agregar al carrito
+                </button>
+
+              }
+
+            </div>
+
+          </div>
+
+        </div>
+
+      }
+
+    </div>
+
+  } @else {
+
+    <p class="text-center">
+      No hay productos disponibles.
+    </p>
+
+  }
+
+</div>
